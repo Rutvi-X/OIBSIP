@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daybook Tasks</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Daybook</h1>
+      <div class="today" id="today"></div>
+    </header>
+
+    <form class="add" id="add-form" autocomplete="off">
+      <label for="new-task" style="position:absolute;left:-9999px">New task</label>
+      <input type="text" id="new-task" placeholder="What needs doing today?" maxlength="200">
+      <button type="submit" class="btn-primary" id="add-btn">Add Task</button>
+    </form>
+
+    <div class="lists">
+      <section class="list" aria-labelledby="h-pending">
+        <div class="head">
+          <h2 id="h-pending">Pending Tasks</h2>
+          <div class="count" id="count-pending" aria-live="polite"></div>
+        </div>
+        <ul id="list-pending"></ul>
+      </section>
+
+      <section class="list" aria-labelledby="h-done">
+        <div class="head">
+          <h2 id="h-done">Completed Tasks</h2>
+          <div class="count" id="count-done" aria-live="polite"></div>
+        </div>
+        <ul id="list-done"></ul>
+      </section>
+    </div>
+
+    <p class="note" id="storage-note" hidden>Saving in this browser is unavailable, so tasks will reset when the page reloads.</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
